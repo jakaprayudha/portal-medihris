@@ -23,7 +23,7 @@ const steps = [
   li p { margin-top: 4px; font-size: 15px; line-height: 1.55; }
   .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
   @media (max-width: 1000px) {
-    ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(256px, 70vw); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * max(5vw, 16px)); padding: 4px max(5vw, 16px) 20px; scroll-padding-inline: max(5vw, 16px); }
+    ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(256px, 70vw); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 20px; scroll-padding-inline: var(--gutter); }
     li { scroll-snap-align: start; }
   }
 </style>

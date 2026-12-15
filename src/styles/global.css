@@ -1,4 +1,4 @@
-:root {
+:root { /* Margin samping standar SehatDigital */ --gutter: clamp(22px, 7vw, 120px);
   color-scheme: light;
   --ink: #0b1533;
   --ink-2: #46526e;
@@ -30,8 +30,8 @@ svg { display: block; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid #6cabef; outline-offset: 2px; }
-.band { padding: clamp(64px, 7.5vw, 108px) max(5vw, 16px); }
-.wrap { max-width: 1200px; margin-inline: auto; }
+.band { padding: clamp(64px, 7.5vw, 108px) var(--gutter); }
+.wrap { max-width: 1160px; margin-inline: auto; }
 .head { max-width: 640px; margin-bottom: clamp(32px, 4vw, 48px); }
 .head p, .lead { margin-top: 16px; color: var(--ink-2); }
 .note { color: var(--ink-2); font-size: 14px; }
