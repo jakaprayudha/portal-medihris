@@ -10,13 +10,13 @@ const links = [['#jadwal', 'Jadwal dinas'], ['#mobile', 'Mobile'], ['#kredensial
       {links.map(([h, t]) => <a href={h}>{t}</a>)}
       {site.portalUrl && <a href={site.portalUrl}>Masuk</a>}
     </nav>
-    <a class="btn cta" href={chat}>Chat Admin</a>
+    <a class="btn cta" href={chat} target="_blank" rel="noopener">Chat Admin</a>
     <details>
       <summary>Menu</summary>
       <nav aria-label="Menu seluler">
         {links.map(([h, t]) => <a href={h}>{t}</a>)}
         {site.portalUrl && <a href={site.portalUrl}>Masuk</a>}
-        <a href={chat}>Chat Admin</a>
+        <a href={chat} target="_blank" rel="noopener">Chat Admin</a>
       </nav>
     </details>
   </div>

@@ -5,10 +5,10 @@ import { site, chat } from '../config/site';
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><Logo dark /><p>SDM dan kredensial tenaga kesehatan. Bagian dari ekosistem <a href={site.parentUrl}>{site.parent}</a>.</p></div>
+      <div><Logo dark /><p>SDM dan kredensial tenaga kesehatan. Bagian dari ekosistem <a href={site.parentUrl} target="_blank" rel="noopener">{site.parent}</a>.</p></div>
       <nav aria-label="Medihr"><h3>Medihr</h3><a href="#jadwal">Jadwal dinas</a><a href="#mobile">Aplikasi mobile</a><a href="#kredensial">Kredensial</a><a href="#remunerasi">Jasa medis</a><a href="#faq">FAQ</a></nav>
-      <nav aria-label="Produk terkait"><h3>Produk terkait</h3><a href="https://medicine.sehatdigital.id/">Medicine</a><a href="https://medinurse.sehatdigital.id/">Medinurse</a><a href="https://mediqueue.sehatdigital.id/">Mediqueue</a><a href="https://medibed.sehatdigital.id/">Medibed</a></nav>
-      <nav aria-label="Kontak"><h3>Kontak</h3><a href={chat}>Chat Admin</a>{site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}{site.portalUrl && <a href={site.portalUrl}>Masuk</a>}</nav>
+      <nav aria-label="Produk terkait"><h3>Produk terkait</h3><a href="https://medicine.sehatdigital.id/" target="_blank" rel="noopener">Medicine</a><a href="https://medinurse.sehatdigital.id/" target="_blank" rel="noopener">Medinurse</a><a href="https://mediqueue.sehatdigital.id/" target="_blank" rel="noopener">Mediqueue</a><a href="https://medibed.sehatdigital.id/" target="_blank" rel="noopener">Medibed</a></nav>
+      <nav aria-label="Kontak"><h3>Kontak</h3><a href={chat} target="_blank" rel="noopener">Chat Admin</a>{site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}{site.portalUrl && <a href={site.portalUrl}>Masuk</a>}</nav>
     </div>
     <p class="copy">© {new Date().getFullYear()} {site.parent}. Seluruh hak dilindungi.</p>
   </div>

@@ -13,7 +13,7 @@ import { site } from '../config/site';
       <label>Nama fasilitas<input id="f-faskes" name="faskes" autocomplete="organization" required /></label>
       <label>Jenis fasilitas<select id="f-jenis" name="jenis"><option>Rumah sakit</option><option>Klinik</option><option>Puskesmas</option><option>Laboratorium</option><option>Apotek</option><option>Lainnya</option></select></label>
       <label>Jumlah karyawan<select id="f-jumlah" name="jumlah"><option>Kurang dari 50</option><option>50–200</option><option>201–500</option><option>Lebih dari 500</option></select></label>
-      <button class="btn" type="submit">Lanjut ke WhatsApp</button>
+      <button class="btn" type="submit">Chat Admin</button>
       <p class="msg" role="status"></p>
     </form>
   </div>
@@ -28,8 +28,8 @@ import { site } from '../config/site';
       return;
     }
     const f = new FormData(form);
-    const text = `Halo Medihr, saya ingin menjadwalkan demo.\nNama: ${f.get('nama')}\nFasilitas: ${f.get('faskes')} (${f.get('jenis')})\nJumlah karyawan: ${f.get('jumlah')}`;
-    location.href = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
+    const text = `Halo Medihr, saya ingin tahu lebih lanjut.\nNama: ${f.get('nama')}\nFasilitas: ${f.get('faskes')} (${f.get('jenis')})\nJumlah karyawan: ${f.get('jumlah')}`;
+    window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   });
 </script>
 <style>
