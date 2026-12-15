@@ -1,4 +1,4 @@
-# Landing page Medihr
+# Landing page mediHRIS
 
 Astro 5, situs statis. Butuh Node 20.3 atau lebih baru.
 
