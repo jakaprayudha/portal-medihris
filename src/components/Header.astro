@@ -1,0 +1,44 @@
+---
+import Logo from './Logo.astro';
+import { site, chat } from '../config/site';
+const links = [['#jadwal', 'Jadwal dinas'], ['#mobile', 'Mobile'], ['#kredensial', 'Kredensial'], ['#remunerasi', 'Jasa medis'], ['#faq', 'FAQ']];
+---
+<header>
+  <div class="wrap bar">
+    <Logo />
+    <nav class="wide" aria-label="Utama">
+      {links.map(([h, t]) => <a href={h}>{t}</a>)}
+      {site.portalUrl && <a href={site.portalUrl}>Masuk</a>}
+    </nav>
+    <a class="btn cta" href={chat}>Chat Admin</a>
+    <details>
+      <summary>Menu</summary>
+      <nav aria-label="Menu seluler">
+        {links.map(([h, t]) => <a href={h}>{t}</a>)}
+        {site.portalUrl && <a href={site.portalUrl}>Masuk</a>}
+        <a href={chat}>Chat Admin</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('header details')!;
+  menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) menu.open = false; });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary')!.focus(); }
+  });
+</script>
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); padding: 13px max(5vw, 16px); }
+  .bar { display: flex; align-items: center; gap: 16px; }
+  .wide { display: flex; gap: 2px; margin-left: auto; }
+  nav a { display: flex; align-items: center; min-height: 44px; padding: 0 13px; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 10px; }
+  nav a:hover { background: var(--tint); }
+  .cta { min-height: 44px; padding: 6px 20px; }
+  details { display: none; position: relative; margin-left: auto; }
+  summary { list-style: none; display: flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #b9c7dd; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  details nav { position: absolute; right: 0; top: 54px; width: 230px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+  @media (max-width: 920px) { .wide, .cta { display: none; } details { display: block; } }
+</style>

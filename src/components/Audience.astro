@@ -1,0 +1,35 @@
+---
+const who = [
+  ['Bagian SDM', 'Web', 'Data nakes, jadwal seluruh unit, absensi, dan laporan di satu tempat.'],
+  ['Komite medik dan keperawatan', 'Web', 'Meninjau berkas kredensial dan menetapkan kewenangan klinis.'],
+  ['Kepala ruangan', 'Web dan mobile', 'Menyusun jadwal, menyetujui cuti, dan mencari pengganti.'],
+  ['Dokter, perawat, dan staf', 'Mobile', 'Absen, melihat jadwal, mengajukan cuti, dan menerima slip.'],
+];
+const link = [
+  ['SATUSEHAT', 'Data tenaga kesehatan terhubung dengan platform Kemenkes.'],
+  ['Medicine', 'Billing dari SIMRS menjadi dasar jasa medis.'],
+  ['Mediakred', 'Berkas kredensial mendukung persiapan akreditasi.'],
+];
+---
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>Satu data, dipakai sesuai tugas masing-masing</h2></div>
+    <ul>{who.map(([t, w, d]) => <li><small>{w}</small><h3>{t}</h3><p>{d}</p></li>)}</ul>
+    <div class="link"><div><h2>Terhubung dengan sistem yang sudah berjalan</h2><p class="lead">Medihr adalah bagian dari ekosistem SehatDigital.</p></div>
+      <dl>{link.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div>
+  </div>
+</section>
+<style>
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  li { padding-top: 20px; border-top: 2px solid var(--ink); }
+  small { display: block; margin-bottom: 4px; color: var(--blue-ink); font-size: 14px; font-weight: 700; }
+  li p { margin-top: 6px; color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+  .link { display: grid; grid-template-columns: 1fr 1.35fr; gap: 32px 80px; align-items: center; margin-top: clamp(64px, 8vw, 104px); }
+  .link h2 { font-size: clamp(26px, 2.5vw, 34px); }
+  dl div { display: grid; grid-template-columns: 140px 1fr; gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  dl div:first-child { border-top: 1px solid var(--line); }
+  dt { color: var(--blue-ink); font-weight: 800; }
+  dd { color: var(--ink-2); font-size: 16px; }
+  @media (max-width: 920px) { ul { grid-template-columns: 1fr 1fr; } .link { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { ul, dl div { grid-template-columns: minmax(0, 1fr); } ul { gap: 24px; } }
+</style>

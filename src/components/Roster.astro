@@ -1,0 +1,94 @@
+---
+import { count, dates, days, review, shiftName, staff, summary, type Shift } from '../lib/roster';
+const weeks = staff.map((s) => s.week);
+const kinds: Shift[] = ['P', 'S', 'M'];
+---
+<section class="roster card" aria-labelledby="roster-title">
+  <div class="top">
+    <h3 id="roster-title">Jadwal dinas IGD</h3>
+    <span>14–20 Desember 2026</span>
+    <ul>{(['P', 'S', 'M', 'L'] as Shift[]).map((s) => <li><i class={s}>{s}</i>{shiftName[s]}</li>)}</ul>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Nama</th>{days.map((d, i) => <th scope="col">{d}<b>{dates[i]}</b></th>)}</tr></thead>
+    <tbody>
+      {staff.map((p, i) => (
+        <tr>
+          <th scope="row">{p.name}<small>{p.role}</small></th>
+          {p.week.map((s, d) => (
+            <td><button type="button" class={s} data-i={i} data-d={d} aria-label={`${p.name}, ${days[d]}: ${shiftName[s]}. Ubah shift`}>{s}</button></td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+    <tfoot>
+      {kinds.map((k) => (
+        <tr><th scope="row">{shiftName[k]}</th>{days.map((_, d) => <td data-count={k + d}>{count(weeks, d, k)}</td>)}</tr>
+      ))}
+    </tfoot>
+  </table>
+  <div class="foot"><p id="roster-status" role="status">{summary(review(weeks))}</p><p class="note">Klik kotak mana pun untuk mengubah shift. Data contoh.</p></div>
+</section>
+<script>
+  import { count, days, isTired, review, shiftName, shifts, staff, summary, type Shift } from '../lib/roster';
+  const weeks = staff.map((s) => [...s.week]);
+  const cells = [...document.querySelectorAll<HTMLButtonElement>('.roster button')];
+  const status = document.getElementById('roster-status')!;
+  function draw() {
+    for (const c of cells) {
+      const i = Number(c.dataset.i), d = Number(c.dataset.d), s = weeks[i][d];
+      const tired = isTired(weeks[i], d);
+      c.classList.remove(...shifts);
+      c.classList.add(s);
+      c.classList.toggle('bad', tired);
+      c.textContent = s;
+      c.setAttribute('aria-label', `${staff[i].name}, ${days[d]}: ${shiftName[s]}${tired ? ', kurang istirahat' : ''}. Ubah shift`);
+    }
+    document.querySelectorAll<HTMLElement>('[data-count]').forEach((t) => {
+      const n = count(weeks, Number(t.dataset.count![1]), t.dataset.count![0] as Shift);
+      t.textContent = String(n);
+      t.classList.toggle('empty', n === 0);
+    });
+    const issues = review(weeks);
+    status.textContent = summary(issues);
+    status.classList.toggle('warn', issues.length > 0);
+  }
+  cells.forEach((c) => c.addEventListener('click', () => {
+    const w = weeks[Number(c.dataset.i)], d = Number(c.dataset.d);
+    w[d] = shifts[(shifts.indexOf(w[d]) + 1) % shifts.length];
+    draw();
+  }));
+</script>
+<style>
+  .roster { padding: 28px; }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 14px; }
+  .top span { color: var(--ink-2); font-size: 15px; }
+  ul { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-left: auto; font-size: 14px; }
+  li { display: flex; align-items: center; gap: 6px; }
+  li i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; font-style: normal; font-size: 13px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; }
+  th { text-align: left; font-weight: 600; line-height: 1.2; }
+  th:first-child { width: 150px; }
+  thead th { padding-bottom: 8px; color: var(--ink-2); font-size: 13px; font-weight: 500; }
+  thead th:not(:first-child) { text-align: center; }
+  thead b { display: block; color: var(--ink); font-size: 16px; }
+  small { display: block; color: var(--ink-2); font-size: 13px; font-weight: 450; }
+  td { padding: 3px; text-align: center; }
+  button { display: block; width: 100%; height: 44px; padding: 0; border: 0; border-radius: 10px; font-weight: 700; transition: box-shadow .12s; }
+  button:hover { box-shadow: inset 0 0 0 2px var(--blue); }
+  button.bad { box-shadow: inset 0 0 0 3px #b3121d; }
+  tfoot th, tfoot td { padding-block: 3px; color: var(--ink-2); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  tfoot tr:first-child > * { padding-top: 12px; }
+  td.empty { color: #b3121d; font-weight: 800; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; margin-top: 14px; }
+  #roster-status { padding: 7px 12px; border-radius: 8px; background: var(--ok-bg); color: var(--ok); font-size: 15px; font-weight: 600; }
+  #roster-status.warn { background: var(--late-bg); color: var(--late); }
+  @media (max-width: 600px) {
+    .roster { padding: 16px 10px; border-radius: 16px; }
+    ul { margin-left: 0; }
+    th:first-child { width: 78px; font-size: 14px; }
+    tbody small { display: none; }
+    td { padding: 2px; }
+    button { border-radius: 8px; }
+  }
+</style>

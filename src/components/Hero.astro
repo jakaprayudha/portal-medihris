@@ -1,0 +1,30 @@
+---
+import Dashboard from './Dashboard.astro';
+import Phone from './Phone.astro';
+import Icon from './Icon.astro';
+import { chat } from '../config/site';
+---
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="text">
+      <h1>Jadwal dinas, kredensial, dan jasa medis nakes dalam satu HRIS</h1>
+      <div>
+        <p>Medihr dibuat untuk cara kerja rumah sakit dan klinik. Bagian SDM mengelola dari web, dokter, perawat, dan staf memakai aplikasi mobile.</p>
+        <div class="go"><a class="btn" href={chat}>Chat Admin <Icon name="arrow" /></a><a class="btn line" href="#jadwal">Lihat cara kerjanya</a></div>
+      </div>
+    </div>
+    <div class="stage"><div class="web"><Dashboard /></div><div class="ph"><Phone screen="home" /></div></div>
+  </div>
+</section>
+<style>
+  .hero { padding: clamp(36px, 4.4vw, 64px) max(5vw, 16px) clamp(40px, 5vw, 72px); background: linear-gradient(#fff, #e3eefc 62%, #fff); overflow: hidden; }
+  .text { display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px 64px; align-items: end; }
+  .text p { color: var(--ink-2); font-size: 18px; }
+  .go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .stage { display: grid; grid-template-columns: minmax(0, 3.62fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); align-items: center; margin-top: clamp(32px, 4vw, 52px); }
+  @media (max-width: 1060px) { .text { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .stage { grid-template-columns: minmax(0, 1fr); }
+    .ph { display: none; }
+  }
+</style>

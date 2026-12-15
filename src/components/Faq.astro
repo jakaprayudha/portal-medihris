@@ -1,0 +1,26 @@
+---
+const qa = [
+  ['Apakah pola shift bisa berbeda di tiap unit?', 'Bisa. IGD, rawat inap, poli, dan kantor dapat memakai jam dinas serta jumlah minimal petugas masing-masing.'],
+  ['Apakah karyawan nonmedis juga bisa memakai Medihr?', 'Ya. Staf pendaftaran, keuangan, keamanan, kebersihan, dan penunjang lain memakai aplikasi yang sama dengan menu sesuai perannya.'],
+  ['Apakah data karyawan yang ada bisa dipindahkan?', 'Data dari spreadsheet dapat disiapkan untuk diimpor. Saat demo, ceritakan format yang dipakai sekarang agar kebutuhannya bisa dipetakan.'],
+  ['Siapa yang bisa melihat data gaji?', 'Akses dibatasi menurut peran. Karyawan hanya melihat slip miliknya, sedangkan rekap dibuka untuk peran yang ditunjuk.'],
+  ['Berapa biayanya?', 'Biaya bergantung pada jumlah karyawan dan modul yang dipakai. Isi formulir demo untuk mendapat penawaran.'],
+];
+---
+<section class="band" id="faq">
+  <div class="wrap grid">
+    <h2>Yang sering ditanyakan</h2>
+    <div>{qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </div>
+</section>
+<style>
+  #faq { background: var(--tint); }
+  .grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 28px 64px; }
+  details { border-bottom: 1px solid #c3d2e8; }
+  summary { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; font-size: 17px; font-weight: 700; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 26px; line-height: 1; }
+  details[open] summary::after { content: '−'; }
+  p { padding-bottom: 20px; color: var(--ink-2); max-width: 62ch; }
+  @media (max-width: 800px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

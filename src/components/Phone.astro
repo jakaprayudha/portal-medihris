@@ -1,0 +1,88 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+interface Props { screen: 'home' | 'absen' | 'jadwal' | 'tukar' | 'slip' }
+const { screen } = Astro.props;
+const menu: [IconName, string][] = [['pin', 'Absen'], ['calendar', 'Jadwal'], ['leave', 'Cuti'], ['swap', 'Tukar'], ['wallet', 'Slip'], ['badge', 'SIP']];
+const month = [...'PPSSLLPPSSMLLMMLLPPSSLPPLMMLLPS'];
+const swap = [['Ns. Bagas Saputra', '21.00–07.00', 'M'], ['Ns. Yoga Adnan', '07.00–14.00', 'P']];
+const title = { home: 'dr. Raka Wiguna', absen: 'Absen masuk', jadwal: 'Desember 2026', tukar: 'Tukar shift', slip: 'Slip November' }[screen];
+const sub = { home: 'Dokter jaga, IGD', absen: 'Selasa, 15 Desember', jadwal: 'Ns. Maya Puspita, IGD', tukar: 'Kamis, 17 Desember', slip: 'Ns. Bagas Saputra, IGD' }[screen];
+---
+<div class="box" aria-hidden="true"><div class="phone"><div class="screen">
+  <div class="bar"><b>06.48</b><i></i></div>
+  <p class="title"><b>{title}</b>{sub}</p>
+
+  {screen === 'home' && <>
+    <div class="shift"><p>Dinas pagi hari ini</p><b>07.00–14.00</b><span>Absen masuk</span></div>
+    <ul class="menu">{menu.map(([i, t]) => <li><span><Icon name={i} /></span>{t}</li>)}</ul>
+    <div class="pane"><div class="kv"><span>Dinas berikutnya</span><b>Rabu, siang</b></div><div class="kv"><span>Masa berlaku SIP</span><em class="pill late">25 hari lagi</em></div></div>
+  </>}
+
+  {screen === 'absen' && <>
+    <svg class="map" viewBox="0 0 240 190">
+      <rect width="240" height="190" rx="14" fill="#dbe8f9" /><path d="M0 46h240M0 152h240M44 0v190M204 0v190" stroke="#fff" stroke-width="9" />
+      <circle cx="124" cy="99" r="66" fill="#1a72d1" opacity=".16" /><circle cx="124" cy="99" r="66" fill="none" stroke="#1a72d1" stroke-width="2" />
+      <rect x="84" y="72" width="80" height="54" rx="5" fill="#fff" stroke="#9db9de" stroke-width="2" /><path d="M124 84v30M109 99h30" stroke="#9db9de" stroke-width="7" />
+      <circle cx="150" cy="134" r="13" fill="#fff" /><circle cx="150" cy="134" r="8" fill="#10129e" />
+    </svg>
+    <div class="pane"><div class="kv"><span>Lokasi</span><em class="pill ok">Di area RS</em></div><div class="kv"><span>Jadwal</span><b>Pagi, 07.00</b></div><div class="kv"><span>Jarak ke titik absen</span><b>38 m</b></div></div>
+    <span class="cta">Absen masuk</span>
+  </>}
+
+  {screen === 'jadwal' && <>
+    <div class="pane cal">{['S', 'S', 'R', 'K', 'J', 'S', 'M'].map((d) => <small>{d}</small>)}<i></i>{month.map((s, i) => <b class:list={[s, { now: i === 14 }]}>{i + 1}</b>)}</div>
+    <div class="pane">{[['Hari ini', 'M', 'Malam, 21.00'], ['Rabu dan Kamis', 'L', 'Libur'], ['Jumat', 'P', 'Pagi, 07.00']].map(([d, s, t]) => <div class="kv"><span>{d}</span><em class:list={['pill', s]}>{t}</em></div>)}</div>
+  </>}
+
+  {screen === 'tukar' && <>
+    <div class="pane">{swap.map(([n, t, s]) => <div class="kv"><p><b>{n}</b>{t}</p><em class:list={['tag', s]}>{s}</em></div>)}</div>
+    <div class="pane"><b>Status pengajuan</b><ol>{[['Diajukan Ns. Bagas', '14 Des, 09.10'], ['Diterima Ns. Yoga', '14 Des, 10.25'], ['Disetujui kepala ruangan', '14 Des, 13.02']].map(([t, d]) => <li><span><Icon name="check" /></span><p><b>{t}</b>{d}</p></li>)}</ol></div>
+    <span class="cta">Lihat jadwal baru</span>
+  </>}
+
+  {screen === 'slip' && <>
+    <div class="pane net">Diterima<b>Rp6.443.000</b></div>
+    <div class="pane">{[['Gaji pokok', '4.500.000'], ['Tunjangan malam', '450.000'], ['Jasa pelayanan', '1.850.000'], ['BPJS', '−272.000'], ['PPh 21', '−85.000']].map(([a, b]) => <div class="kv"><span>{a}</span><b>{b}</b></div>)}</div>
+    <span class="cta">Unduh slip</span>
+  </>}
+  <div class="nav"><span class:list={{ on: screen === 'home' }}><Icon name="home" /></span><span class:list={{ on: screen === 'jadwal' || screen === 'tukar' }}><Icon name="calendar" /></span><span class:list={{ on: screen === 'absen' }}><Icon name="pin" /></span><span class:list={{ on: screen === 'slip' }}><Icon name="wallet" /></span></div>
+</div></div></div>
+<style>
+  .box { container-type: inline-size; width: 100%; color: var(--ink); text-align: left; }
+  .phone { font-size: calc(100cqw / 20); padding: .55em; border-radius: 2.9em; background: #060a33; box-shadow: inset 0 0 0 .1em #55619a, 0 2em 4em -1em #060a3380; }
+  .screen { display: flex; flex-direction: column; gap: .8em; height: 38.5em; padding: .8em 1em 0; border-radius: 2.4em; background: #f3f6fb; overflow: hidden; line-height: 1.4; }
+  .bar { position: relative; height: 1.6em; padding: .1em .8em; }
+  .bar b { font-size: .88em; }
+  .bar i { position: absolute; left: 50%; top: 0; width: 5.4em; height: 1.55em; translate: -50%; border-radius: 1em; background: #060a33; }
+  .title { color: var(--ink-2); }
+  .title b { display: block; color: var(--ink); font-size: 1.35em; font-weight: 800; letter-spacing: -.02em; }
+  .pane { padding: .45em 1em; border-radius: 1em; background: #fff; box-shadow: 0 1px 3px #0a0f5514; }
+  .pane > b { display: block; padding-top: .4em; }
+  .kv { display: flex; align-items: center; justify-content: space-between; gap: .5em; min-height: 2.9em; padding: .4em 0; color: var(--ink-2); }
+  .kv + .kv { border-top: 1px solid #e3eaf5; }
+  .kv b { color: var(--ink); font-weight: 700; }
+  .kv p b { display: block; }
+  em { font-style: normal; }
+  .shift { padding: 1.2em; border-radius: 1.2em; background: var(--grad); color: #fff; }
+  .shift b { font-size: 1.85em; letter-spacing: -.03em; }
+  .shift span { display: block; margin-top: .7em; padding: .7em; border-radius: .8em; background: #fff; color: var(--deep); font-weight: 700; text-align: center; }
+  .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65em; text-align: center; font-size: .95em; font-weight: 600; }
+  .menu li { padding: .45em 0 .4em; border-radius: 1em; background: #fff; box-shadow: 0 1px 3px #0a0f5514; }
+  .menu span { display: grid; place-items: center; height: 1.9em; color: var(--blue-ink); }
+  .cta { margin-top: auto; padding: .85em; border-radius: .9em; background: var(--blue-ink); color: #fff; font-weight: 700; text-align: center; }
+  .nav { display: flex; justify-content: space-around; margin: 0 -1em; padding: .85em 1em 1.2em; background: #fff; border-top: 1px solid #e3eaf5; color: #75849c; }
+  .screen > :nth-last-child(2):not(.cta) { margin-bottom: auto; }
+  .nav .on { color: var(--blue); }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3em; padding: .8em; text-align: center; }
+  .cal small { color: var(--ink-2); font-size: .85em; }
+  .cal b { display: grid; place-items: center; aspect-ratio: 1; padding: 0; border-radius: .5em; font-size: .92em; }
+  .cal .now { outline: .18em solid var(--blue); outline-offset: .1em; }
+  .tag { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: .6em; font-weight: 800; }
+  ol { padding: .4em 0 0; }
+  ol li { position: relative; display: flex; gap: .8em; padding-bottom: .5em; color: var(--ink-2); }
+  ol b { display: block; color: var(--ink); }
+  ol span { display: grid; place-items: center; flex: none; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--ok-bg); color: var(--ok); font-size: .95em; }
+  ol li:not(:last-child)::after { content: ''; position: absolute; left: .8em; top: 2em; bottom: .2em; width: 1px; background: #b5dccb; }
+  .net { padding: 1em; color: var(--ink-2); }
+  .net b { padding: 0; color: var(--ink); font-size: 1.9em; letter-spacing: -.035em; line-height: 1.3; }
+</style>

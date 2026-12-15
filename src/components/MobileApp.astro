@@ -1,0 +1,29 @@
+---
+import Phone from './Phone.astro';
+import { site } from '../config/site';
+const steps = [
+  { s: 'absen', t: 'Absen', d: 'Absen masuk dan pulang hanya di area kerja yang ditentukan.' },
+  { s: 'jadwal', t: 'Lihat jadwal', d: 'Dinas sebulan penuh, lengkap dengan jam dan unitnya.' },
+  { s: 'tukar', t: 'Tukar shift', d: 'Rekan menerima, kepala ruangan menyetujui, jadwal ikut berubah.' },
+  { s: 'slip', t: 'Terima slip', d: 'Tunjangan, jasa pelayanan, dan potongan terinci.' },
+] as const;
+---
+<section class="band" id="mobile">
+  <div class="wrap">
+    <div class="head"><h2>Dokter dan perawat cukup membawa HP</h2><p>Urusan kepegawaian selesai di sela dinas, tanpa formulir kertas dan tanpa ke ruang SDM.</p></div>
+    <ul tabindex="0" aria-label="Tampilan aplikasi mobile">{steps.map((x) => <li><Phone screen={x.s} /><h3>{x.t}</h3><p>{x.d}</p></li>)}</ul>
+    {(site.playStoreUrl || site.appStoreUrl) && <div class="stores">{site.playStoreUrl && <a class="btn line" href={site.playStoreUrl}>Unduh di Google Play</a>}{site.appStoreUrl && <a class="btn line" href={site.appStoreUrl}>Unduh di App Store</a>}</div>}
+  </div>
+</section>
+<style>
+  #mobile { background: var(--grad); color: #fff; }
+  .head p, li p { color: #dbe8fb; }
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; }
+  h3 { margin-top: 24px; }
+  li p { margin-top: 4px; font-size: 15px; line-height: 1.55; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  @media (max-width: 1000px) {
+    ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(256px, 70vw); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * max(5vw, 16px)); padding: 4px max(5vw, 16px) 20px; scroll-padding-inline: max(5vw, 16px); }
+    li { scroll-snap-align: start; }
+  }
+</style>

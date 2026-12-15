@@ -1,0 +1,26 @@
+---
+import Logo from './Logo.astro';
+import { site, chat } from '../config/site';
+---
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><Logo dark /><p>SDM dan kredensial tenaga kesehatan. Bagian dari ekosistem <a href={site.parentUrl}>{site.parent}</a>.</p></div>
+      <nav aria-label="Medihr"><h3>Medihr</h3><a href="#jadwal">Jadwal dinas</a><a href="#mobile">Aplikasi mobile</a><a href="#kredensial">Kredensial</a><a href="#remunerasi">Jasa medis</a><a href="#faq">FAQ</a></nav>
+      <nav aria-label="Produk terkait"><h3>Produk terkait</h3><a href="https://medicine.sehatdigital.id/">Medicine</a><a href="https://medinurse.sehatdigital.id/">Medinurse</a><a href="https://mediqueue.sehatdigital.id/">Mediqueue</a><a href="https://medibed.sehatdigital.id/">Medibed</a></nav>
+      <nav aria-label="Kontak"><h3>Kontak</h3><a href={chat}>Chat Admin</a>{site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}{site.portalUrl && <a href={site.portalUrl}>Masuk</a>}</nav>
+    </div>
+    <p class="copy">© {new Date().getFullYear()} {site.parent}. Seluruh hak dilindungi.</p>
+  </div>
+</footer>
+<style>
+  footer { padding: 64px max(5vw, 16px) 32px; background: #070b3a; color: #fff; }
+  .cols { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.2fr; gap: 32px 48px; }
+  p { margin-top: 14px; max-width: 34ch; color: #c5d0ea; font-size: 15px; }
+  h3 { margin-bottom: 8px; font-size: 16px; }
+  nav a { display: flex; align-items: center; min-height: 38px; color: #c5d0ea; font-size: 15px; text-decoration: none; overflow-wrap: anywhere; }
+  nav a:hover { color: #fff; text-decoration: underline; }
+  .copy { max-width: none; margin-top: 48px; padding-top: 24px; border-top: 1px solid #2b3378; font-size: 14px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } .cols > :first-child { grid-column: 1 / -1; } }
+  @media (max-width: 480px) { .cols > :last-child { grid-column: 1 / -1; } }
+</style>
