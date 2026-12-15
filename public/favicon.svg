@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 48 48" role="img" aria-label="Logo mediHRIS">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 48 48" role="img" aria-label="Logo MediHRIS">
 <defs><linearGradient id="msdm709" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a72d1"/><stop offset="1" stop-color="#10129e"/></linearGradient>
 <radialGradient id="msdm709h" cx="0.25" cy="0.15" r="0.7"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
 <rect width="48" height="48" rx="13" fill="url(#msdm709)"/><rect width="48" height="48" rx="13" fill="url(#msdm709h)"/>

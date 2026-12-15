@@ -28,7 +28,7 @@ import { site } from '../config/site';
       return;
     }
     const f = new FormData(form);
-    const text = `Halo mediHRIS, saya ingin tahu lebih lanjut.\nNama: ${f.get('nama')}\nFasilitas: ${f.get('faskes')} (${f.get('jenis')})\nJumlah karyawan: ${f.get('jumlah')}`;
+    const text = `Halo MediHRIS, saya ingin tahu lebih lanjut.\nNama: ${f.get('nama')}\nFasilitas: ${f.get('faskes')} (${f.get('jenis')})\nJumlah karyawan: ${f.get('jumlah')}`;
     window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   });
 </script>

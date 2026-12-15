@@ -12,10 +12,10 @@ const units: [string, [number, number][]][] = [
 ];
 const sip = [['dr. Raka Wiguna', 'Dokter jaga, IGD', '25 hari lagi', 'late'], ['Ns. Maya Puspita', 'Perawat, IGD', '89 hari lagi', 'soon'], ['apt. Dimas Hadi', 'Apoteker, Farmasi', '74 hari lagi', 'soon'], ['Ns. Yoga Adnan', 'Perawat, IGD', 'Berlaku', 'ok']];
 ---
-<div class="box" role="img" aria-label="Dashboard web mediHRIS: kehadiran, keterisian shift per unit, dan masa berlaku SIP. Data contoh."><div class="dash" aria-hidden="true">
-  <div class="chrome"><i></i><i></i><i></i><span>mediHRIS · Dashboard SDM</span></div>
+<div class="box" role="img" aria-label="Dashboard web MediHRIS: kehadiran, keterisian shift per unit, dan masa berlaku SIP. Data contoh."><div class="dash" aria-hidden="true">
+  <div class="chrome"><i></i><i></i><i></i><span>MediHRIS · Dashboard SDM</span></div>
   <div class="body">
-    <div class="side"><p><img src="/favicon.svg" alt="" /><span>medi<b>HRIS</b></span></p>{side.map(([i, t], n) => <div class:list={{ on: n === 0 }}><Icon name={i} />{t}</div>)}</div>
+    <div class="side"><p><img src="/favicon.svg" alt="" /><span>Medi<b>HRIS</b></span></p>{side.map(([i, t], n) => <div class:list={{ on: n === 0 }}><Icon name={i} />{t}</div>)}</div>
     <div class="main">
       <div class="top"><b>Dashboard SDM</b><span>Selasa, 15 Desember 2026 · contoh data</span></div>
       <div class="kpi">{kpi.map(([t, n, s]) => <div class="pane"><span>{t}</span><b>{n}</b><small>{s}</small></div>)}</div>
